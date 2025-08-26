@@ -4,6 +4,18 @@ export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const id = (await params).id;
+  const { id } = await params;
   return Response.json(comments.find((comment) => comment.id === parseInt(id)));
+}
+
+export async function PATCH(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+  const body = await request.json();
+  const { text } = body;
+  const index = comments.findIndex((comment) => comment.id === parseInt(id));
+  if (index !== -1) comments[index].text = text;
+  return Response.json(comments[index]);
 }
